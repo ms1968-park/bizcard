@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { logout } from "@/app/auth-actions";
+import { filteredCards, SORTS, toSortKey, type SortKey } from "@/lib/card-query";
 
 // 이름 첫 글자로 동그라미 색을 정한다 (같은 사람은 항상 같은 색)
 const PASTELS = [
@@ -19,22 +20,16 @@ function pastel(seed: string) {
   return PASTELS[n];
 }
 
-const SORTS = {
-  recent: { label: "최근 등록순", column: "created_at", ascending: false },
-  name: { label: "이름순", column: "name", ascending: true },
-  company: { label: "회사순", column: "company", ascending: true },
-} as const;
-type SortKey = keyof typeof SORTS;
-
 // 검색어·태그·정렬을 주소(URL)에 담는다. 예: /cards?q=홍길동&tag=거래처&sort=name
-function cardsHref(params: { q?: string; tag?: string; sort?: string }) {
+function query(params: { q?: string; tag?: string; sort?: string }) {
   const sp = new URLSearchParams();
   if (params.q) sp.set("q", params.q);
   if (params.tag) sp.set("tag", params.tag);
   if (params.sort && params.sort !== "recent") sp.set("sort", params.sort);
   const s = sp.toString();
-  return s ? `/cards?${s}` : "/cards";
+  return s ? `?${s}` : "";
 }
+const cardsHref = (params: { q?: string; tag?: string; sort?: string }) => `/cards${query(params)}`;
 
 const pick = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)?.trim() ?? "";
 
@@ -47,7 +42,7 @@ async function CardsView({
   const sp = await searchParams;
   const q = pick(sp.q);
   const tag = pick(sp.tag);
-  const sort: SortKey = pick(sp.sort) in SORTS ? (pick(sp.sort) as SortKey) : "recent";
+  const sort = toSortKey(pick(sp.sort));
 
   const supabase = await createClient();
   const { data: auth } = await supabase.auth.getClaims();
@@ -61,23 +56,9 @@ async function CardsView({
   );
 
   // 2) 검색어·태그·정렬에 맞는 명함만 가져오기 (RLS 덕분에 내 명함만)
-  let query = supabase.from("cards").select("id, name, company, title, tags");
-  if (q) {
-    // 검색 문법을 깨뜨릴 수 있는 기호는 빼고, 여러 칸에서 한꺼번에 찾는다
-    const safe = q.replace(/[,()%*\\]/g, " ").trim();
-    if (safe) {
-      const like = `%${safe}%`;
-      query = query.or(
-        ["name", "company", "department", "title", "email", "mobile", "phone", "memo"]
-          .map((col) => `${col}.ilike.${like}`)
-          .join(","),
-      );
-    }
-  }
-  if (tag) query = query.contains("tags", [tag]);
-  const s = SORTS[sort];
-  query = query.order(s.column, { ascending: s.ascending, nullsFirst: false });
-  const { data: cards } = await query;
+  const { data: cards } = await filteredCards(supabase, "id, name, company, title, tags", { q, tag, sort }).returns<
+    { id: string; name: string | null; company: string | null; title: string | null; tags: string[] | null }[]
+  >();
 
   if (totalCount === 0) {
     return (
@@ -188,6 +169,16 @@ async function CardsView({
             );
           })}
         </ul>
+      )}
+
+      {/* 엑셀로 내보내기: 지금 보이는 목록(검색·태그·정렬 그대로)을 CSV 파일로 */}
+      {cards && cards.length > 0 && (
+        <a
+          href={`/cards/export${query({ q, tag, sort })}`}
+          className="self-center rounded-full bg-latte px-5 py-2 text-sm text-brand-dark hover:ring-1 hover:ring-brand"
+        >
+          📥 엑셀로 내보내기 ({cards.length}장)
+        </a>
       )}
     </div>
   );
