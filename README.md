@@ -72,6 +72,7 @@
 ### 📥 엑셀로 내보내기
 - 지금 보고 있는 목록(검색·태그·정렬 그대로)을 **CSV 파일**로 내려받아 엑셀에서 바로 열기
 - 한글이 깨지지 않도록 UTF-8 BOM을 붙이고, 이름·회사·연락처·메모·태그·등록일을 칸별로 정리
+- `+`로 시작하는 해외 전화번호는 보안 처리(CSV 인젝션 방지) 때문에 엑셀에서 앞에 `'`가 함께 보입니다
 
 ### 📲 휴대폰 연락처로 저장
 - 명함을 **vCard(.vcf)** 파일로 만들어 아이폰·안드로이드 연락처 앱에 바로 저장
@@ -100,6 +101,10 @@
 | 꼭짓점 맞추기 | 원근 보정 결과 | AI가 읽은 정보 확인 |
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/04-adjust.png" width="220" alt="꼭짓점 맞추기" /> | <img src="docs/screenshots/05-warped.png" width="220" alt="원근 보정 결과" /> | <img src="docs/screenshots/06-detail.png" width="220" alt="AI가 읽은 정보 확인" /> |
+
+| 엑셀로 내보내기 | 엑셀에서 연 파일 |
+|:---:|:---:|
+| <img src="docs/screenshots/07-export.png" width="220" alt="엑셀로 내보내기 버튼" /> | <img src="docs/screenshots/08-excel.png" width="440" alt="엑셀에서 연 CSV 파일" /> |
 
 ---
 
@@ -291,6 +296,15 @@ sequenceDiagram
 
 - **원인**: Next.js 16(Cache Components)은 다른 화면으로 이동해도 이전 화면을 지우지 않고 React의 `<Activity>`로 **숨겨 둡니다**. 뒤로 가기 때 쓰던 내용을 되살리기 위한 기능이지만, 매번 새로 시작해야 하는 스캔 흐름에는 맞지 않았습니다.
 - **해결**: 스캔 화면이 숨겨지는 순간(`useLayoutEffect` 정리 함수) React `key`를 바꿔 처음 상태로 다시 만들도록 했습니다. 이때 **저장하지 않고 떠난 스캔의 사진을 Storage에서 삭제**하도록 해서, 버려진 사진이 쌓이는 문제도 함께 해결했습니다.
+
+### 6. Pull Request 미리보기에서만 500 에러가 난 이유
+
+엑셀 내보내기는 처음으로 **Pull Request** 방식으로 개발했습니다. `feature/excel-export` branch에 올리면 Vercel이 PR마다 **미리보기(Preview) 사이트**를 따로 만들어 주는데, 이 미리보기만 모든 페이지가 `Internal Server Error`였습니다.
+
+- **원인**: Vercel 환경 변수는 Production · Preview · Development에 **따로** 들어갑니다. Supabase 주소와 키를 Production에만 넣어 두어서, 미리보기 서버는 요청마다 로그인을 확인하는 첫 단계(`proxy.ts`)에서 Supabase에 연결하지 못하고 멈췄습니다.
+- **해결**: 두 변수를 Production과 Preview 모두에 적용하고, **환경 변수는 새로 빌드해야 반영**되므로 해당 branch의 배포를 다시 빌드(Redeploy)했습니다.
+- **함께 알게 된 점**: Supabase는 등록된 주소로만 로그인 후 돌려보내기 때문에, 미리보기에서 Google 로그인을 하면 실제 사이트로 이동합니다. 미리보기에서는 이메일 로그인으로 시험했습니다.
+- **배운 점**: 새 기능을 실제 사이트에 바로 올리지 않고 미리보기에서 먼저 확인했기 때문에, 실제 사용자는 이 에러를 한 번도 보지 않았습니다.
 
 ---
 
