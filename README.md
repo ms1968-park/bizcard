@@ -111,21 +111,23 @@
 
 ## 📜 버전 기록
 
-11일 동안 커밋 28개로 만든 과정을 9개 버전으로 정리했습니다. 버전마다 **태그**를 붙였고, 그 버전에서 무엇이 바뀌었는지 **Pull Request**로 볼 수 있습니다.
+11일 동안 커밋 28개로 만든 과정을 9개 버전으로 정리했습니다. 버전마다 **태그**와 **릴리스**를 만들었고, 그 버전에서 무엇이 바뀌었는지 **Pull Request**로 볼 수 있습니다.
+
+🏷 **[전체 릴리스 보기](https://github.com/ms1968-park/bizcard/releases)** · 버전 이름을 누르면 그 버전의 릴리스 노트(무엇을·어떻게·커밋 목록)와 소스 코드 내려받기 화면이 열립니다.
 
 | 버전 | 날짜 | 내용 | 변경 내용 보기 |
 |---|---|---|---|
-| [`v0.1`](https://github.com/ms1968-park/bizcard/tree/v0.1) | 11/23~24 | **프로젝트 시작**: Next.js 프로젝트, Supabase 연결, 커피 브라운 색상표와 한글 글꼴 | [#2](https://github.com/ms1968-park/bizcard/pull/2) |
-| [`v0.2`](https://github.com/ms1968-park/bizcard/tree/v0.2) | 11/24 | **회원 기능**: 회원가입, 이메일 인증, 로그인, 로그아웃, `proxy.ts` 로그인 확인 | [#3](https://github.com/ms1968-park/bizcard/pull/3) |
-| [`v0.3`](https://github.com/ms1968-park/bizcard/tree/v0.3) | 11/25 | **명함 스캔과 관리 (MVP)**: DB·Storage 설계, Gemini로 명함 읽기, 목록·상세·수정·삭제, 검색·태그·정렬 | [#4](https://github.com/ms1968-park/bizcard/pull/4) |
-| [`v0.4`](https://github.com/ms1968-park/bizcard/tree/v0.4) | 11/25 | **속도와 모바일 화면 개선**: 서버를 서울(`icn1`)로, `getClaims()`, 좁은 화면 잘림 수정 | [#5](https://github.com/ms1968-park/bizcard/pull/5) |
-| [`v0.5`](https://github.com/ms1968-park/bizcard/tree/v0.5) | 11/26 | **연락처 저장, PWA, 비밀번호 찾기**: vCard, 홈 화면 아이콘, 비밀번호 재설정, AI 읽기 남용 방지 | [#6](https://github.com/ms1968-park/bizcard/pull/6) |
-| [`v0.6`](https://github.com/ms1968-park/bizcard/tree/v0.6) | 11/26 | **명함 자동 보정**: Gemini 꼭짓점 시도 → OpenCV(Web Worker)로 전환, 원근 보정, 손잡이 | [#7](https://github.com/ms1968-park/bizcard/pull/7) |
-| [`v1.0`](https://github.com/ms1968-park/bizcard/tree/v1.0) | 11/26~27 | **포트폴리오 공개**: README, 스캔 화면 초기화와 버려진 사진 삭제, 화면 캡처, 테스트용 가상 명함 | [#8](https://github.com/ms1968-park/bizcard/pull/8) |
-| [`v1.1`](https://github.com/ms1968-park/bizcard/tree/v1.1) | 11/27 | **감지 강화와 구글 로그인**: 어두운 명함, 방향 자동 판단, 꼭짓점 2단계 확인, Google 로그인, 개인정보처리방침 | [#9](https://github.com/ms1968-park/bizcard/pull/9) |
-| [`v1.2`](https://github.com/ms1968-park/bizcard/tree/v1.2) | 12/03 | **엑셀(CSV) 내보내기**: 처음으로 Pull Request 방식으로 개발 | [#1](https://github.com/ms1968-park/bizcard/pull/1) (개발) · [#10](https://github.com/ms1968-park/bizcard/pull/10) (정리) |
+| [`v0.1`](https://github.com/ms1968-park/bizcard/releases/tag/v0.1) | 11/23~24 | **프로젝트 시작**: Next.js 프로젝트, Supabase 연결, 커피 브라운 색상표와 한글 글꼴 | [#2](https://github.com/ms1968-park/bizcard/pull/2) |
+| [`v0.2`](https://github.com/ms1968-park/bizcard/releases/tag/v0.2) | 11/24 | **회원 기능**: 회원가입, 이메일 인증, 로그인, 로그아웃, `proxy.ts` 로그인 확인 | [#3](https://github.com/ms1968-park/bizcard/pull/3) |
+| [`v0.3`](https://github.com/ms1968-park/bizcard/releases/tag/v0.3) | 11/25 | **명함 스캔과 관리 (MVP)**: DB·Storage 설계, Gemini로 명함 읽기, 목록·상세·수정·삭제, 검색·태그·정렬 | [#4](https://github.com/ms1968-park/bizcard/pull/4) |
+| [`v0.4`](https://github.com/ms1968-park/bizcard/releases/tag/v0.4) | 11/25 | **속도와 모바일 화면 개선**: 서버를 서울(`icn1`)로, `getClaims()`, 좁은 화면 잘림 수정 | [#5](https://github.com/ms1968-park/bizcard/pull/5) |
+| [`v0.5`](https://github.com/ms1968-park/bizcard/releases/tag/v0.5) | 11/26 | **연락처 저장, PWA, 비밀번호 찾기**: vCard, 홈 화면 아이콘, 비밀번호 재설정, AI 읽기 남용 방지 | [#6](https://github.com/ms1968-park/bizcard/pull/6) |
+| [`v0.6`](https://github.com/ms1968-park/bizcard/releases/tag/v0.6) | 11/26 | **명함 자동 보정**: Gemini 꼭짓점 시도 → OpenCV(Web Worker)로 전환, 원근 보정, 손잡이 | [#7](https://github.com/ms1968-park/bizcard/pull/7) |
+| [`v1.0`](https://github.com/ms1968-park/bizcard/releases/tag/v1.0) | 11/26~27 | **포트폴리오 공개**: README, 스캔 화면 초기화와 버려진 사진 삭제, 화면 캡처, 테스트용 가상 명함 | [#8](https://github.com/ms1968-park/bizcard/pull/8) |
+| [`v1.1`](https://github.com/ms1968-park/bizcard/releases/tag/v1.1) | 11/27 | **감지 강화와 구글 로그인**: 어두운 명함, 방향 자동 판단, 꼭짓점 2단계 확인, Google 로그인, 개인정보처리방침 | [#9](https://github.com/ms1968-park/bizcard/pull/9) |
+| [`v1.2`](https://github.com/ms1968-park/bizcard/releases/tag/v1.2) | 12/03 | **엑셀(CSV) 내보내기**: 처음으로 Pull Request 방식으로 개발 | [#1](https://github.com/ms1968-park/bizcard/pull/1) (개발) · [#10](https://github.com/ms1968-park/bizcard/pull/10) (정리) |
 
-- `v0.1`~`v1.1`은 `main`에 바로 커밋하며 만들었습니다. **#2~#10**은 나중에 그 과정을 버전별로 나눠 보여 주려고 만든 **기록용 PR**이라 병합하지 않습니다. 각 PR은 바로 앞 버전 위에 쌓여 있어서, **그 버전에서 바뀐 부분만** 볼 수 있습니다.
+- `v0.1`~`v1.1`은 `main`에 바로 커밋하며 만들었습니다. **#2~#10**은 나중에 그 과정을 버전별로 나눠 보여 주려고 만든 **기록용 PR**이라 병합하지 않고 닫아 두었습니다. 각 PR은 바로 앞 버전 위에 쌓여 있어서, **그 버전에서 바뀐 부분만** 볼 수 있습니다.
 - 실제로 Pull Request 방식으로 개발한 것은 `v1.2`의 [#1](https://github.com/ms1968-park/bizcard/pull/1)부터입니다.
 - 특정 버전의 코드를 받아 보려면 `git checkout v0.3`처럼 태그 이름을 쓰면 됩니다.
 
